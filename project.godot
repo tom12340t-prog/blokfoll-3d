@@ -1,0 +1,14 @@
+; БЛОКФОЛЛ 3D
+config_version=5
+
+[application]
+config/name="БЛОКФОЛЛ 3D"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/handheld/orientation=1
+
+[rendering]
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
