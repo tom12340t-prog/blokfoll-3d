@@ -8,25 +8,29 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    container:
+      image: barichello/godot-ci:4.3
 
     steps:
-      - name: Download project
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build Android APK
-        uses: barichello/godot-ci:4.3
-        with:
-          godot_version: 4.3
-          export_templates: true
-          android: true
+      - name: Prepare Godot
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/
+          mkdir -p ~/.config/
+          mv /root/.config/godot ~/.config/godot
+          mv /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/4.3.stable
+          echo 'export/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"' >> ~/.config/godot/editor_settings-4.3.tres
 
       - name: Export APK
         run: |
-          godot --headless --path . --export-debug "Android" game.apk
+          mkdir -p build
+          godot --headless --verbose --export-debug "Android" build/BLOKFOLL-3D.apk
 
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
           name: BLOKFOLL-3D-APK
-          path: game.apk
+          path: build/BLOKFOLL-3D.apk
