@@ -1,8 +1,8 @@
-; БЛОКФОЛЛ 3D
 config_version=5
 
 [application]
 config/name="БЛОКФОЛЛ 3D"
+run/main_scene="res://main.tscn"
 
 [display]
 window/size/viewport_width=1280
