@@ -1,0 +1,32 @@
+name: Build BLOKFOLL 3D APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Build Android APK
+        uses: barichello/godot-ci:4.3
+        with:
+          godot_version: 4.3
+          export_templates: true
+          android: true
+
+      - name: Export APK
+        run: |
+          godot --headless --path . --export-debug "Android" game.apk
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BLOKFOLL-3D-APK
+          path: game.apk
